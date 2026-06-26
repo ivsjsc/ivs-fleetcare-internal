@@ -23,14 +23,23 @@ export type DashboardMetric = {
 export type VehicleRecord = {
   id: string;
   code: string;
+  markerLabel: string;
   plateNumber: string;
   type: string;
   driverName: string;
+  driverPhone: string;
   status: VehicleStatus;
   gpsSource: GpsSourceType;
   signalStatus: SignalStatus;
   speedKmh: number;
   location: string;
+  latitude: number;
+  longitude: number;
+  mapX: number;
+  mapY: number;
+  currentOrderCode?: string;
+  pickupLocation?: string;
+  dropoffLocation?: string;
   lastUpdatedAt: string;
 };
 
@@ -90,66 +99,110 @@ export const vehicles: VehicleRecord[] = [
   {
     id: 'veh-001',
     code: 'V001',
+    markerLabel: 'V001',
     plateNumber: '60C-12345',
     type: 'Xe tải 8T',
     driverName: 'Nguyễn Văn An',
+    driverPhone: '0901 234 567',
     status: VehicleStatus.IN_TRIP,
     gpsSource: GpsSourceType.VEHICLE_GPS_DEVICE,
     signalStatus: SignalStatus.ONLINE,
     speedKmh: 48,
     location: 'QL1A, Đồng Nai',
+    latitude: 10.9456,
+    longitude: 106.9231,
+    mapX: 58,
+    mapY: 42,
+    currentOrderCode: 'PX-2606-001',
+    pickupLocation: 'Kho Sóng Thần',
+    dropoffLocation: 'Công trình Long Thành',
     lastUpdatedAt: '2026-06-26T08:40:00+07:00',
   },
   {
     id: 'veh-002',
     code: 'V002',
+    markerLabel: '60C45',
     plateNumber: '51D-67890',
     type: 'Xe van',
     driverName: 'Trần Quốc Bình',
+    driverPhone: '0908 777 456',
     status: VehicleStatus.LOADING,
     gpsSource: GpsSourceType.DRIVER_PHONE,
     signalStatus: SignalStatus.DELAYED,
     speedKmh: 0,
     location: 'Kho Sóng Thần',
+    latitude: 10.8872,
+    longitude: 106.7431,
+    mapX: 34,
+    mapY: 55,
+    currentOrderCode: 'PX-2606-002',
+    pickupLocation: 'Nhà máy An Phú',
+    dropoffLocation: 'Kho Sóng Thần',
     lastUpdatedAt: '2026-06-26T08:22:00+07:00',
   },
   {
     id: 'veh-003',
     code: 'V003',
+    markerLabel: '12345',
     plateNumber: '50H-88991',
     type: 'Container',
     driverName: 'Lê Minh Cường',
+    driverPhone: '0912 345 888',
     status: VehicleStatus.AVAILABLE,
     gpsSource: GpsSourceType.VEHICLE_GPS_DEVICE,
     signalStatus: SignalStatus.ONLINE,
     speedKmh: 0,
     location: 'Bãi xe Quận 12',
+    latitude: 10.8438,
+    longitude: 106.6456,
+    mapX: 23,
+    mapY: 37,
+    currentOrderCode: 'PX-2606-003',
+    pickupLocation: 'Bãi xe Quận 12',
+    dropoffLocation: 'Cảng Cát Lái',
     lastUpdatedAt: '2026-06-26T08:44:00+07:00',
   },
   {
     id: 'veh-004',
     code: 'V004',
+    markerLabel: 'V004',
     plateNumber: '61C-24680',
     type: 'Xe ben',
     driverName: 'Phạm Hoàng Dũng',
+    driverPhone: '0933 222 111',
     status: VehicleStatus.MAINTENANCE,
     gpsSource: GpsSourceType.DRIVER_PHONE,
     signalStatus: SignalStatus.NO_DATA,
     speedKmh: 0,
     location: 'Xưởng bảo trì Bình Dương',
+    latitude: 10.9801,
+    longitude: 106.6954,
+    mapX: 47,
+    mapY: 27,
+    pickupLocation: 'Xưởng bảo trì Bình Dương',
+    dropoffLocation: 'Chưa phân công',
     lastUpdatedAt: '2026-06-25T17:05:00+07:00',
   },
   {
     id: 'veh-005',
     code: 'V005',
+    markerLabel: '44556',
     plateNumber: '60C-44556',
     type: 'Xe tải lạnh',
     driverName: 'Đỗ Thanh Hải',
+    driverPhone: '0906 880 990',
     status: VehicleStatus.LOST_SIGNAL,
     gpsSource: GpsSourceType.VEHICLE_GPS_DEVICE,
     signalStatus: SignalStatus.LOST_SIGNAL,
     speedKmh: 0,
     location: 'Khu vực Long Thành',
+    latitude: 10.7788,
+    longitude: 107.0065,
+    mapX: 74,
+    mapY: 66,
+    currentOrderCode: 'PX-2506-012',
+    pickupLocation: 'Kho Sóng Thần',
+    dropoffLocation: 'Nhà máy An Phú',
     lastUpdatedAt: '2026-06-26T07:48:00+07:00',
   },
 ];

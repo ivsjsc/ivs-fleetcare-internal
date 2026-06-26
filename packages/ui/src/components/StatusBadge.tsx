@@ -34,7 +34,7 @@ const statusVariantMap: Record<string, BadgeProps['variant']> = {
 
 const statusLabelMap: Record<string, string> = {
   AVAILABLE: 'Sẵn sàng',
-  IN_TRIP: 'Đang đi',
+  IN_TRIP: 'Đang chạy',
   LOADING: 'Đang bốc dỡ',
   MAINTENANCE: 'Bảo trì',
   LOST_SIGNAL: 'Mất tín hiệu',
@@ -55,7 +55,7 @@ const statusLabelMap: Record<string, string> = {
   APPROVED: 'Đã duyệt',
   REJECTED: 'Từ chối',
   ONLINE: 'Trực tuyến',
-  DELAYED: 'Trễ tín hiệu',
+  DELAYED: 'Cập nhật chậm',
   NO_DATA: 'Chưa có dữ liệu',
 };
 

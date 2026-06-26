@@ -3,12 +3,29 @@ import {
   GpsSourceType,
   LocationType,
   MaintenanceType,
+  SignalStatus,
   UserRole,
+  VehicleStatus,
 } from '@fleetcare/types';
 
 export const gpsSourceLabels: Record<GpsSourceType, string> = {
   [GpsSourceType.DRIVER_PHONE]: 'Điện thoại tài xế',
   [GpsSourceType.VEHICLE_GPS_DEVICE]: 'Thiết bị GPS xe',
+};
+
+export const vehicleStatusLabels: Record<VehicleStatus, string> = {
+  [VehicleStatus.AVAILABLE]: 'Sẵn sàng',
+  [VehicleStatus.IN_TRIP]: 'Đang chạy',
+  [VehicleStatus.LOADING]: 'Đang bốc dỡ',
+  [VehicleStatus.MAINTENANCE]: 'Bảo trì',
+  [VehicleStatus.LOST_SIGNAL]: 'Mất tín hiệu',
+};
+
+export const signalStatusLabels: Record<SignalStatus, string> = {
+  [SignalStatus.ONLINE]: 'Trực tuyến',
+  [SignalStatus.DELAYED]: 'Cập nhật chậm',
+  [SignalStatus.LOST_SIGNAL]: 'Mất tín hiệu',
+  [SignalStatus.NO_DATA]: 'Không có dữ liệu',
 };
 
 export const locationTypeLabels: Record<LocationType, string> = {

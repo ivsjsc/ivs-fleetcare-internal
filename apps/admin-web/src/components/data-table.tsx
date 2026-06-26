@@ -10,9 +10,15 @@ type DataTableProps<T> = {
   columns: Column<T>[];
   data: T[];
   getRowKey: (row: T) => string;
+  emptyMessage?: string;
 };
 
-export function DataTable<T>({ columns, data, getRowKey }: DataTableProps<T>) {
+export function DataTable<T>({
+  columns,
+  data,
+  getRowKey,
+  emptyMessage = 'Chưa có dữ liệu.',
+}: DataTableProps<T>) {
   return (
     <div className="overflow-hidden rounded-md border border-slate-200 bg-white">
       <div className="overflow-x-auto">
@@ -30,21 +36,34 @@ export function DataTable<T>({ columns, data, getRowKey }: DataTableProps<T>) {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {data.map((row, index) => (
-              <tr
-                key={getRowKey(row)}
-                className={index % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'}
-              >
-                {columns.map((column) => (
-                  <td
-                    key={column.key}
-                    className="whitespace-nowrap px-4 py-3 text-slate-700"
-                  >
-                    {column.cell ? column.cell(row) : String(row[column.key as keyof T] ?? '')}
-                  </td>
-                ))}
+            {data.length === 0 ? (
+              <tr>
+                <td
+                  colSpan={columns.length}
+                  className="px-4 py-8 text-center text-sm text-slate-500"
+                >
+                  {emptyMessage}
+                </td>
               </tr>
-            ))}
+            ) : (
+              data.map((row, index) => (
+                <tr
+                  key={getRowKey(row)}
+                  className={index % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'}
+                >
+                  {columns.map((column) => (
+                    <td
+                      key={column.key}
+                      className="whitespace-nowrap px-4 py-3 text-slate-700"
+                    >
+                      {column.cell
+                        ? column.cell(row)
+                        : String(row[column.key as keyof T] ?? '')}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>

@@ -1,11 +1,14 @@
+import Link from 'next/link';
 import { StatusBadge } from '@fleetcare/ui';
 import { DataTable } from '@/components/data-table';
 import { PageSection } from '@/components/page-section';
+import { getFleetVehicleListViewModel } from '@/lib/fleet-repository';
 import { formatDateTime } from '@/lib/format';
 import { gpsSourceLabels } from '@/lib/labels';
-import { vehicles } from '@/mock/vehicles';
 
 export default function VehiclesPage() {
+  const { vehicles } = getFleetVehicleListViewModel();
+
   return (
     <PageSection
       title="Danh sách xe"
@@ -14,6 +17,18 @@ export default function VehiclesPage() {
       <DataTable
         columns={[
           { key: 'code', header: 'Mã xe' },
+          {
+            key: 'detail',
+            header: 'Chi tiết',
+            cell: (vehicle) => (
+              <Link
+                href={`/vehicles/${vehicle.id}`}
+                className="font-semibold text-navy-700 hover:text-navy-900"
+              >
+                Mở hồ sơ
+              </Link>
+            ),
+          },
           { key: 'plateNumber', header: 'Biển số' },
           { key: 'type', header: 'Loại xe' },
           { key: 'driverName', header: 'Tài xế' },
