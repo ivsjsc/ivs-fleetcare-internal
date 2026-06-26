@@ -1,0 +1,18 @@
+{
+  "name": "@fleetcare/prisma",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "generate": "prisma generate",
+    "push": "prisma db push",
+    "seed": "prisma db seed"
+  },
+  "devDependencies": {
+    "@prisma/client": "^5.9.0",
+    "prisma": "^5.9.0",
+    "typescript": "^5.3.3"
+  },
+  "prisma": {
+    "seed": "ts-node prisma/seed.ts"
+  }
+}

@@ -1,0 +1,308 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id          String   @id @default(cuid())
+  name        String
+  contactInfo String?
+  settings    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users           User[]
+  vehicles        Vehicle[]
+  drivers         Driver[]
+  locations       Location[]
+  dispatchOrders  DispatchOrder[]
+  expenses        Expense[]
+  maintenanceRecords MaintenanceRecord[]
+  auditLogs       AuditLog[]
+}
+
+model User {
+  id           String    @id @default(cuid())
+  organizationId String
+  email        String    @unique
+  passwordHash String
+  role         UserRole
+  profile      Json?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  driver       Driver?
+}
+
+model Vehicle {
+  id           String       @id @default(cuid())
+  organizationId String
+  plateNumber  String
+  vehicleType  String
+  make         String?
+  model        String?
+  year         Int?
+  status       VehicleStatus @default(AVAILABLE)
+  gpsDeviceId  String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  organization       Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  dispatchOrders     DispatchOrder[]
+  vehicleLocations  VehicleLocation[]
+  gpsDevice          GPSDevice?
+  expenses           Expense[]
+  maintenanceRecords MaintenanceRecord[]
+}
+
+model Driver {
+  id            String       @id @default(cuid())
+  organizationId String
+  userId        String?     @unique
+  name          String
+  phone         String
+  licenseNumber String?
+  status        DriverStatus @default(ACTIVE)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  dispatchOrders DispatchOrder[]
+  expenses       Expense[]
+}
+
+model Location {
+  id            String       @id @default(cuid())
+  name          String
+  address       String
+  latitude      Float
+  longitude     Float
+  type          LocationType
+  organizationId String
+  contactPerson String?
+  contactPhone  String?
+  notes         String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  organization     Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  pickupOrders     DispatchOrder[]  @relation("PickupLocation")
+  deliveryOrders   DispatchOrder[]  @relation("DeliveryLocation")
+}
+
+model DispatchOrder {
+  id                String              @id @default(cuid())
+  organizationId    String
+  driverId          String
+  vehicleId         String
+  pickupLocationId  String
+  deliveryLocationId String
+  status            DispatchOrderStatus @default(DRAFT)
+  scheduledTime     DateTime?
+  completedTime     DateTime?
+  notes             String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  organization     Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  driver           Driver                @relation(fields: [driverId], references: [id], onDelete: Cascade)
+  vehicle          Vehicle               @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  pickupLocation   Location              @relation("PickupLocation", fields: [pickupLocationId], references: [id], onDelete: Cascade)
+  deliveryLocation Location              @relation("DeliveryLocation", fields: [deliveryLocationId], references: [id], onDelete: Cascade)
+  events           DispatchOrderEvent[]
+  expenses         Expense[]
+}
+
+model DispatchOrderEvent {
+  id             String                @id @default(cuid())
+  dispatchOrderId String
+  eventType      DispatchOrderEventType
+  timestamp      DateTime              @default(now())
+  location       Json?
+  notes          String?
+  createdAt      DateTime              @default(now())
+
+  dispatchOrder DispatchOrder @relation(fields: [dispatchOrderId], references: [id], onDelete: Cascade)
+}
+
+model VehicleLocation {
+  id         String        @id @default(cuid())
+  vehicleId  String
+  latitude   Float
+  longitude  Float
+  timestamp  DateTime      @default(now())
+  sourceType GpsSourceType
+  accuracy   Float?
+  createdAt  DateTime      @default(now())
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+}
+
+model GPSDevice {
+  id         String       @id @default(cuid())
+  vehicleId  String       @unique
+  deviceId   String       @unique
+  deviceType String?
+  status     SignalStatus @default(NO_DATA)
+  lastSeen   DateTime?
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+}
+
+model Expense {
+  id             String        @id @default(cuid())
+  organizationId String
+  vehicleId      String?
+  driverId       String?
+  dispatchOrderId String?
+  type           ExpenseType
+  amount         Float
+  currency       String       @default("VND")
+  date           DateTime
+  receiptUrl     String?
+  description    String?
+  status         ExpenseStatus @default(PENDING)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  vehicle        Vehicle?        @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  driver         Driver?         @relation(fields: [driverId], references: [id], onDelete: SetNull)
+  dispatchOrder  DispatchOrder?  @relation(fields: [dispatchOrderId], references: [id], onDelete: SetNull)
+}
+
+model MaintenanceRecord {
+  id             String           @id @default(cuid())
+  organizationId String
+  vehicleId      String
+  type           MaintenanceType
+  description    String
+  cost           Float?
+  date           DateTime
+  status         MaintenanceStatus @default(SCHEDULED)
+  performedBy    String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  vehicle      Vehicle      @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  organizationId String
+  userId     String?
+  action     String
+  entityType String
+  entityId   String?
+  changes    Json?
+  timestamp  DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}
+
+enum UserRole {
+  OWNER
+  OPERATIONS_MANAGER
+  YARD_WAREHOUSE_MANAGER
+  DRIVER
+  DATA_ENTRY
+  EXPENSE_STAFF
+  MAINTENANCE_STAFF
+}
+
+enum VehicleStatus {
+  AVAILABLE
+  IN_TRIP
+  LOADING
+  MAINTENANCE
+  LOST_SIGNAL
+}
+
+enum DriverStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum DispatchOrderStatus {
+  DRAFT
+  ASSIGNED
+  DRIVER_ACCEPTED
+  ARRIVED_PICKUP
+  LOADED
+  IN_TRANSIT
+  ARRIVED_DROPOFF
+  COMPLETED
+  CANCELLED
+}
+
+enum LocationType {
+  YARD
+  WAREHOUSE
+  CONSTRUCTION_SITE
+  PICKUP_POINT
+  DROPOFF_POINT
+  FARM
+  FACTORY
+  OTHER
+}
+
+enum GpsSourceType {
+  DRIVER_PHONE
+  VEHICLE_GPS_DEVICE
+}
+
+enum SignalStatus {
+  ONLINE
+  DELAYED
+  LOST_SIGNAL
+  NO_DATA
+}
+
+enum ExpenseType {
+  FUEL
+  TOLL_FEE
+  LOADING_UNLOADING
+  PARKING
+  DRIVER_ALLOWANCE
+  REPAIR
+  MAINTENANCE
+  OTHER
+}
+
+enum ExpenseStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum MaintenanceType {
+  ROUTINE
+  REPAIR
+  INSPECTION
+}
+
+enum MaintenanceStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum DispatchOrderEventType {
+  ASSIGNED
+  DRIVER_ACCEPTED
+  ARRIVED_PICKUP
+  LOADED
+  IN_TRANSIT
+  ARRIVED_DROPOFF
+  COMPLETED
+  CANCELLED
+}
