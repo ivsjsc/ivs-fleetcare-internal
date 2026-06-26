@@ -245,7 +245,7 @@ export const dispatchOrders: DispatchOrderRecord[] = [
     driver: 'Trần Quốc Bình',
     cargo: 'Linh kiện đóng gói',
     scheduledAt: '2026-06-26T09:00:00+07:00',
-    status: DispatchOrderStatus.LOADING,
+    status: DispatchOrderStatus.ARRIVED_PICKUP,
   },
   {
     id: 'ord-003',

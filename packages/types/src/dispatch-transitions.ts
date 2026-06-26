@@ -1,4 +1,4 @@
-import { DispatchOrderStatus } from './index';
+import { DispatchOrderStatus } from './enums';
 
 /**
  * Valid status transitions for dispatch orders

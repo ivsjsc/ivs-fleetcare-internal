@@ -1,4 +1,4 @@
-import { UserRole } from './index';
+import { UserRole } from './enums';
 
 // Role permissions mapping
 export const rolePermissions: Record<UserRole, string[]> = {
