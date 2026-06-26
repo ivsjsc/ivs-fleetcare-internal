@@ -11,6 +11,9 @@
         "./src/*"
       ]
     },
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
     "noEmit": true,
     "isolatedModules": true
   },
