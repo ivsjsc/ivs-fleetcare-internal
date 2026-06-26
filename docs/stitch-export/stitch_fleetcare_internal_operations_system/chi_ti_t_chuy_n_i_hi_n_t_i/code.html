@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FleetCare - Chi tiết chuyến đi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#001a42",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#d8e3fb",
+                        "on-surface": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-container": "#00855b",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#111c2d",
+                        "tertiary": "#006947",
+                        "secondary-container": "#d5e0f8",
+                        "on-tertiary-container": "#f5fff6",
+                        "primary-fixed": "#d8e2ff",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#586377",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#545f73",
+                        "on-background": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "on-primary-container": "#fefcff",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface-variant": "#424754",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "outline": "#727785",
+                        "surface-container-highest": "#e0e3e5",
+                        "inverse-surface": "#2d3133",
+                        "error": "#ba1a1a",
+                        "primary-container": "#2170e4",
+                        "on-tertiary-fixed": "#002113",
+                        "inverse-primary": "#adc6ff",
+                        "surface-container": "#eceef0",
+                        "primary": "#0058be",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-tint": "#005ac2",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "outline-variant": "#c2c6d6",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-primary-fixed-variant": "#004395"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "container-max": "1440px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter", "sans-serif"],
+                        "display-lg-mobile": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "label-bold": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "data-mono": ["JetBrains Mono", "monospace"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen">
+<!-- Top Navigation (Mobile Focus for Driver) -->
+<header class="sticky top-0 z-40 bg-surface-bright border-b border-outline-variant flex justify-between items-center w-full h-16 px-gutter md:hidden">
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md text-on-surface">Chuyến đi #TR-8492</span>
+</div>
+<div class="flex items-center gap-2 bg-tertiary-container/10 px-3 py-1.5 rounded-full border border-tertiary/20">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-bold text-label-bold text-tertiary">GPS Active</span>
+</div>
+</header>
+<!-- Main Nav for Desktop (Hidden on Mobile) - Context: Driver View, usually mobile, but provided per spec -->
+<nav class="hidden md:flex bg-surface-bright dark:bg-surface-dim docked full-width top-0 border-b border-outline-variant justify-between items-center w-full h-16 px-xl ml-64 max-w-[calc(100%-16rem)]">
+<div class="font-display-lg text-display-lg font-bold text-primary">FleetCare</div>
+<div class="flex items-center gap-md">
+<a class="text-on-secondary-fixed-variant hover:text-primary-container transition-all duration-200" href="#">Hỗ trợ</a>
+<a class="text-on-secondary-fixed-variant hover:text-primary-container transition-all duration-200" href="#">Tài liệu</a>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<img alt="Quản trị viên" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of an administrative fleet manager in a crisp blue shirt, set against a clean, light-mode office background. The lighting is soft and even, highlighting a corporate modern aesthetic with a focus on reliability and efficiency. 50-100 words." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy7wh7VS57SvLOvIQqN7UlSduzry6ryXLM2r7_t2celcKJyAy29gux3Z9jnEnm4q8hCDC-YNqf-J9m-1XycIUqMbJEqq7ud2kQ9bb_OcVVE_4ozZnuPShnof9Av0UaHWqLw63dWtganW34ZRxTrp4t0pvx0xM5Oi_QDM7dMC38hNtUba0XqX20998M6WoKULeprkgDAJ2w4CVAF-Z1Xkov-npEYgZxBozRMsMVId8CZGlN1tkK3Kje72_ESXTT7smzeLuLTT0bMhM"/>
+</div>
+</nav>
+<!-- Sidebar for Desktop (Hidden on Mobile) -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 border-r border-outline-variant bg-surface flex flex-col py-lg px-md z-50">
+<div class="flex items-center gap-3 mb-8 px-4">
+<img alt="Ảnh đại diện quản trị viên" class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of an administrative fleet manager in a crisp blue shirt, set against a clean, light-mode office background. The lighting is soft and even, highlighting a corporate modern aesthetic with a focus on reliability and efficiency. 50-100 words." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9eSrC-xn84mZBrbtczGF-l3fqJBK_6q_aeOvu-gtu2qWCiQ30n3IUEW__MowcTN479hlN8gtuTJGZNIko1bWPGc6LqdxoOdvjIMGvZMrMZc5obWTp8NYN458RWMVOHdUUGSDVSdP07L_NxAgsDjGpjzVXSFIzlIc6UMnmo7Anktvt5L-mtpdGaPRO1TS6CaQWxCDWoapSxZhIP5L7zIFufzx0FNTbL_aaftTStH_rT8jhwDJAnSn4lnmd-8OSeJN0ruMOw2GFlpA"/>
+<div>
+<h2 class="font-headline-md text-body-lg font-semibold text-primary">FleetCare Admin</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Quản lý vận hành</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-2 px-4 rounded-lg font-body-sm text-body-sm mb-6 hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">
+            Tạo chuyến mới
+        </button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Bảng điều khiển
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+                Đội xe
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-primary bg-primary-container text-on-primary-container font-label-bold font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined">route</span>
+                Chuyến đi
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined">build</span>
+                Bảo trì
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined">badge</span>
+                Nhân sự
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Báo cáo
+            </a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Cài đặt
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Đăng xuất
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-4 md:p-8 md:max-w-[calc(100%-16rem)] mx-auto w-full max-w-3xl pb-24 md:pb-8">
+<!-- Desktop Header Context -->
+<div class="hidden md:flex justify-between items-center mb-6">
+<h1 class="font-display-lg text-display-lg text-on-surface">Chi tiết chuyến đi #TR-8492</h1>
+<div class="flex items-center gap-2 bg-tertiary-container/10 px-4 py-2 rounded-full border border-tertiary/20">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-bold text-label-bold text-tertiary">GPS Active</span>
+</div>
+</div>
+<!-- Progress Timeline Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md mb-md shadow-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6">Trạng thái hiện tại</h2>
+<div class="relative flex justify-between items-center">
+<!-- Connecting Line -->
+<div class="absolute top-1/2 left-4 right-4 h-0.5 bg-outline-variant -z-10 -translate-y-1/2"></div>
+<!-- Progress Line -->
+<div class="absolute top-1/2 left-4 w-1/2 h-0.5 bg-primary -z-10 -translate-y-1/2 transition-all duration-500"></div>
+<!-- Step 1: Draft/Assigned -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center border-2 border-surface-container-lowest shadow-sm z-10">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<span class="font-label-bold text-label-bold text-primary text-center">Đã giao</span>
+</div>
+<!-- Step 2: In Progress -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center border-2 border-surface-container-lowest shadow-sm z-10">
+<span class="material-symbols-outlined text-sm">local_shipping</span>
+</div>
+<span class="font-label-bold text-label-bold text-primary text-center">Đang đi</span>
+</div>
+<!-- Step 3: Arrived -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center border-2 border-surface-container-lowest shadow-sm z-10">
+<span class="material-symbols-outlined text-sm">location_on</span>
+</div>
+<span class="font-label-bold text-label-bold text-on-surface-variant text-center">Đến nơi</span>
+</div>
+<!-- Step 4: Completed -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center border-2 border-surface-container-lowest shadow-sm z-10">
+<span class="material-symbols-outlined text-sm">task_alt</span>
+</div>
+<span class="font-label-bold text-label-bold text-on-surface-variant text-center">Hoàn thành</span>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-container/50 border border-secondary-container text-on-secondary-container">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-bold text-label-bold">Dự kiến đến điểm giao trong 45 phút</span>
+</div>
+</div>
+</section>
+<!-- Route Details Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md mb-md shadow-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6">Lộ trình</h2>
+<div class="flex flex-col gap-6 relative">
+<!-- Vertical Line connecting locations -->
+<div class="absolute top-4 left-[15px] w-0.5 h-[calc(100%-2rem)] bg-outline-variant border-dashed border-l-2"></div>
+<!-- Pickup -->
+<div class="flex gap-4 relative z-10">
+<div class="mt-1 bg-surface-container-lowest">
+<span class="material-symbols-outlined fill text-tertiary">radio_button_checked</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Điểm nhận hàng (Kho Tổng)</h3>
+<span class="font-data-mono text-data-mono text-on-surface-variant">08:00</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-2">123 Đường Công Nghiệp, Khu Công Nghiệp Sóng Thần, Bình Dương</p>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/50 flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">inventory_2</span>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">24 Pallets - Hàng Điện Tử</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mã vận đơn: BL-99382-A</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Drop-off -->
+<div class="flex gap-4 relative z-10">
+<div class="mt-1 bg-surface-container-lowest">
+<span class="material-symbols-outlined fill text-error">location_on</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Điểm giao hàng (Trung tâm Phân phối)</h3>
+<span class="font-data-mono text-data-mono text-on-surface-variant">Dự kiến: 11:30</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-2">456 Đại lộ Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh</p>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 border border-outline-variant rounded-md font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-container flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">call</span> LH Người nhận
+                            </button>
+<button class="px-3 py-1.5 border border-outline-variant rounded-md font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-container flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">map</span> Chỉ đường
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Actions Container -->
+<section class="mt-8 flex flex-col gap-4">
+<!-- Primary Action -->
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-headline-md text-headline-md flex justify-center items-center gap-2 hover:bg-primary-container hover:text-on-primary-container transition-all shadow-md active:scale-[0.98]">
+<span class="material-symbols-outlined">how_to_reg</span>
+                Xác nhận đến điểm giao
+            </button>
+<!-- Secondary/Incident Action -->
+<button class="w-full bg-error-container text-on-error-container border border-error/30 py-4 rounded-xl font-body-lg text-body-lg font-semibold flex justify-center items-center gap-2 hover:bg-error hover:text-on-error transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">warning</span>
+                Báo sự cố khẩn cấp
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Shell for Mobile -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl border-t border-outline-variant bg-surface shadow-lg fixed bottom-0 left-0 w-full flex justify-around items-center px-gutter py-xs">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest active:scale-90 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-bold text-label-bold">Trang chủ</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:bg-surface-container-highest active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">local_shipping</span>
+<span class="font-label-bold text-label-bold">Chuyến đi</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest active:scale-90 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">build</span>
+<span class="font-label-bold text-label-bold">Bảo trì</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest active:scale-90 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-bold text-label-bold">Cá nhân</span>
+</a>
+</nav>
+</body></html>

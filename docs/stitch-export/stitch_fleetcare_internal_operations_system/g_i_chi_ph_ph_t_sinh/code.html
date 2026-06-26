@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gửi Chi Phí - FleetCare</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#001a42",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#d8e3fb",
+                        "on-surface": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-container": "#00855b",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#111c2d",
+                        "tertiary": "#006947",
+                        "secondary-container": "#d5e0f8",
+                        "on-tertiary-container": "#f5fff6",
+                        "primary-fixed": "#d8e2ff",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#586377",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#545f73",
+                        "on-background": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "on-primary-container": "#fefcff",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface-variant": "#424754",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "outline": "#727785",
+                        "surface-container-highest": "#e0e3e5",
+                        "inverse-surface": "#2d3133",
+                        "error": "#ba1a1a",
+                        "primary-container": "#2170e4",
+                        "on-tertiary-fixed": "#002113",
+                        "inverse-primary": "#adc6ff",
+                        "surface-container": "#eceef0",
+                        "primary": "#0058be",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-tint": "#005ac2",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "outline-variant": "#c2c6d6",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-primary-fixed-variant": "#004395"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "container-max": "1440px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f7f9fb; }
+        /* High contrast focus rings for inputs */
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0058be !important;
+            box-shadow: 0 0 0 2px rgba(0, 88, 190, 0.2) !important;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg antialiased">
+<!-- Top Navigation (Mobile App Context) -->
+<header class="sticky top-0 z-40 bg-surface-bright border-b border-outline-variant flex justify-between items-center w-full h-16 px-gutter md:px-xl">
+<div class="flex items-center gap-md">
+<button aria-label="Go back" class="p-2 text-on-surface hover:bg-surface-container-high rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface">Gửi Chi Phí</h1>
+</div>
+<button aria-label="Help" class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">help_outline</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-lg mx-auto p-gutter md:p-xl pb-32">
+<form class="flex flex-col gap-lg">
+<!-- Trip Selection -->
+<div class="flex flex-col gap-sm">
+<label class="font-label-bold text-label-bold text-on-surface" for="trip-select">Chuyến đi</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg px-md py-3 text-body-lg text-on-surface pr-10 focus:ring-primary focus:border-primary" id="trip-select">
+<option disabled="" selected="" value="">Chọn chuyến đi hiện tại...</option>
+<option value="TRP-1042">TRP-1042 (Hà Nội - Hải Phòng)</option>
+<option value="TRP-1043">TRP-1043 (Đà Nẵng - Huế)</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Expense Category Grid -->
+<div class="flex flex-col gap-sm">
+<label class="font-label-bold text-label-bold text-on-surface">Loại chi phí</label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-md">
+<!-- Category Radio Buttons styled as cards -->
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="expense_category" type="radio" value="fuel"/>
+<div class="flex flex-col items-center justify-center p-md bg-surface-container-lowest border border-outline-variant rounded-lg peer-checked:border-primary peer-checked:bg-primary-fixed peer-checked:text-on-primary-fixed transition-all hover:bg-surface-container-low active:scale-95">
+<span class="material-symbols-outlined mb-2">local_gas_station</span>
+<span class="font-label-bold text-label-bold">Nhiên liệu</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="expense_category" type="radio" value="toll"/>
+<div class="flex flex-col items-center justify-center p-md bg-surface-container-lowest border border-outline-variant rounded-lg peer-checked:border-primary peer-checked:bg-primary-fixed peer-checked:text-on-primary-fixed transition-all hover:bg-surface-container-low active:scale-95">
+<span class="material-symbols-outlined mb-2">toll</span>
+<span class="font-label-bold text-label-bold">Trạm thu phí</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="expense_category" type="radio" value="loading"/>
+<div class="flex flex-col items-center justify-center p-md bg-surface-container-lowest border border-outline-variant rounded-lg peer-checked:border-primary peer-checked:bg-primary-fixed peer-checked:text-on-primary-fixed transition-all hover:bg-surface-container-low active:scale-95">
+<span class="material-symbols-outlined mb-2">forklift</span>
+<span class="font-label-bold text-label-bold">Bốc dỡ</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="expense_category" type="radio" value="other"/>
+<div class="flex flex-col items-center justify-center p-md bg-surface-container-lowest border border-outline-variant rounded-lg peer-checked:border-primary peer-checked:bg-primary-fixed peer-checked:text-on-primary-fixed transition-all hover:bg-surface-container-low active:scale-95">
+<span class="material-symbols-outlined mb-2">more_horiz</span>
+<span class="font-label-bold text-label-bold">Khác</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Amount Input -->
+<div class="flex flex-col gap-sm">
+<label class="font-label-bold text-label-bold text-on-surface" for="amount">Số tiền (VNĐ)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-md py-4 text-display-lg font-display-lg text-on-surface focus:ring-primary focus:border-primary text-right font-data-mono pr-12" id="amount" inputmode="numeric" placeholder="0" type="tel"/>
+<span class="absolute right-md top-1/2 -translate-y-1/2 font-label-bold text-outline">₫</span>
+</div>
+</div>
+<!-- Receipt Photo Action -->
+<div class="flex flex-col gap-sm">
+<span class="font-label-bold text-label-bold text-on-surface">Chứng từ</span>
+<button class="w-full flex flex-col items-center justify-center gap-sm py-xl bg-surface-container-low border-2 border-dashed border-outline-variant hover:border-primary hover:bg-primary-fixed-dim/20 rounded-xl transition-all active:scale-[0.98]" type="button">
+<div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[28px]">add_a_photo</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary">Chụp ảnh hóa đơn</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Hoặc tải lên từ thư viện</span>
+</button>
+</div>
+<!-- Notes -->
+<div class="flex flex-col gap-sm">
+<label class="font-label-bold text-label-bold text-on-surface" for="notes">Ghi chú (Tùy chọn)</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-md py-3 text-body-lg text-on-surface resize-none focus:ring-primary focus:border-primary" id="notes" placeholder="Nhập thêm thông tin chi tiết nếu cần..." rows="3"></textarea>
+</div>
+</form>
+</main>
+<!-- Fixed Bottom Action Bar for submission -->
+<div class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant p-gutter shadow-[0_-10px_15px_-3px_rgba(30,41,59,0.05)] z-50">
+<div class="max-w-lg mx-auto">
+<button class="w-full bg-primary text-on-primary font-headline-md text-headline-md py-4 rounded-lg hover:bg-primary/90 transition-colors active:scale-[0.98] flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+                Gửi yêu cầu
+            </button>
+</div>
+</div>
+<script>
+        // Simple numeric formatting for demonstration (adds commas)
+        const amountInput = document.getElementById('amount');
+        amountInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if(value !== '') {
+                e.target.value = new Intl.NumberFormat('vi-VN').format(value);
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chi tiết Phiếu điều xe - FleetCare</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d8dadc",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-container": "#2170e4",
+                        "primary-fixed": "#d8e2ff",
+                        "secondary": "#545f73",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-primary-container": "#fefcff",
+                        "on-tertiary-container": "#f5fff6",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-fixed": "#111c2d",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "error": "#ba1a1a",
+                        "background": "#f7f9fb",
+                        "tertiary": "#006947",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c2c6d6",
+                        "surface-container": "#eceef0",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#727785",
+                        "tertiary-container": "#00855b",
+                        "on-surface-variant": "#424754",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "surface": "#f7f9fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "inverse-primary": "#adc6ff",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-container": "#586377",
+                        "on-primary-fixed": "#001a42",
+                        "on-tertiary-fixed": "#002113",
+                        "surface-tint": "#005ac2",
+                        "primary-fixed-dim": "#adc6ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#d8e3fb",
+                        "secondary-container": "#d5e0f8",
+                        "primary": "#0058be"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "display-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom scrollbar for an industrial feel */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c2c6d6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #727785; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-lg min-h-screen flex flex-col antialiased">
+<!-- Top Navigation / Task Header -->
+<header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50 h-16 flex items-center justify-between px-lg shrink-0 shadow-sm shadow-surface-dim/20">
+<div class="flex items-center gap-md">
+<button class="flex items-center justify-center p-sm rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors group" onclick="history.back()">
+<span class="material-symbols-outlined transition-transform group-hover:-translate-x-1" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="h-6 w-px bg-outline-variant hidden md:block"></div>
+<div class="flex flex-col md:flex-row md:items-center gap-xs md:gap-md">
+<h1 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+                    Phiếu điều xe
+                    <span class="font-data-mono text-data-mono text-primary bg-primary-fixed/30 px-2 py-1 rounded">#DO-2023-1042</span>
+</h1>
+<!-- Status Badge (In Trip / Đang đi) -->
+<div class="inline-flex items-center gap-sm px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/20">
+<span class="w-2 h-2 rounded-full bg-primary block"></span>
+<span class="font-label-bold text-label-bold">Đang đi</span>
+</div>
+</div>
+</div>
+<!-- Global Actions -->
+<div class="flex items-center gap-sm">
+<button class="hidden md:flex items-center gap-xs px-md py-sm border border-outline-variant rounded-lg font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="print">print</span>
+                In phiếu
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas (Bento Grid Layout) -->
+<main class="flex-1 overflow-auto p-md md:p-lg">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-md md:gap-lg">
+<!-- LEFT COLUMN: Primary Flow & Data (Span 8) -->
+<div class="md:col-span-8 flex flex-col gap-md md:gap-lg">
+<!-- Timeline Component -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md md:p-lg">
+<h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-lg">Tiến trình vận hành</h2>
+<div class="relative flex justify-between items-center w-full px-sm">
+<!-- Connecting Line -->
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-px bg-outline-variant -z-10"></div>
+<!-- Active Connecting Line (Progress) -->
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-[75%] h-[2px] bg-primary -z-10 transition-all duration-500"></div>
+<!-- Step 1: Draft (Completed) -->
+<div class="flex flex-col items-center gap-xs z-10 w-24">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-[0_0_0_4px_white]">
+<span class="material-symbols-outlined text-[16px] font-bold" data-icon="check">check</span>
+</div>
+<span class="font-label-bold text-label-bold text-on-surface text-center">Tạo nháp</span>
+<span class="font-body-sm text-body-sm text-outline text-center text-[11px]">08:30 12/10</span>
+</div>
+<!-- Step 2: Approved (Completed) -->
+<div class="flex flex-col items-center gap-xs z-10 w-24">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-[0_0_0_4px_white]">
+<span class="material-symbols-outlined text-[16px] font-bold" data-icon="check">check</span>
+</div>
+<span class="font-label-bold text-label-bold text-on-surface text-center">Đã duyệt</span>
+<span class="font-body-sm text-body-sm text-outline text-center text-[11px]">09:15 12/10</span>
+</div>
+<!-- Step 3: Dispatched (Completed) -->
+<div class="flex flex-col items-center gap-xs z-10 w-24">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-[0_0_0_4px_white]">
+<span class="material-symbols-outlined text-[16px] font-bold" data-icon="check">check</span>
+</div>
+<span class="font-label-bold text-label-bold text-on-surface text-center">Đã xuất phát</span>
+<span class="font-body-sm text-body-sm text-outline text-center text-[11px]">10:00 12/10</span>
+</div>
+<!-- Step 4: In Progress (Active) -->
+<div class="flex flex-col items-center gap-xs z-10 w-24">
+<div class="w-8 h-8 rounded-full border-2 border-primary bg-surface-container-lowest flex items-center justify-center text-primary shadow-[0_0_0_4px_white] ring-4 ring-primary-fixed">
+<span class="material-symbols-outlined text-[16px] animate-pulse" data-icon="route">route</span>
+</div>
+<span class="font-label-bold text-label-bold text-primary text-center">Đang đi</span>
+<span class="font-body-sm text-body-sm text-primary text-center text-[11px]">Dự kiến: 15:30</span>
+</div>
+<!-- Step 5: Completed (Pending) -->
+<div class="flex flex-col items-center gap-xs z-10 w-24">
+<div class="w-8 h-8 rounded-full border-2 border-outline bg-surface-container-lowest flex items-center justify-center text-outline shadow-[0_0_0_4px_white]">
+<span class="material-symbols-outlined text-[16px]" data-icon="flag">flag</span>
+</div>
+<span class="font-label-bold text-label-bold text-outline text-center">Hoàn thành</span>
+<span class="font-body-sm text-body-sm text-outline text-center text-[11px]">--:--</span>
+</div>
+</div>
+</section>
+<!-- Route & Map Info -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-md md:gap-lg">
+<!-- Text Route Details -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md md:p-lg flex flex-col">
+<div class="flex justify-between items-start mb-md">
+<h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Lộ trình chi tiết</h2>
+<span class="px-2 py-1 bg-surface-container-low text-on-surface-variant rounded font-data-mono text-[12px] border border-outline-variant">~120 km</span>
+</div>
+<div class="relative flex-1">
+<!-- Vertical dashed line -->
+<div class="absolute left-[11px] top-6 bottom-6 w-px border-l-2 border-dashed border-outline-variant"></div>
+<!-- Origin -->
+<div class="flex gap-md mb-lg relative">
+<div class="w-6 h-6 rounded-full bg-surface-container-lowest border-2 border-on-surface flex items-center justify-center shrink-0 z-10 mt-1">
+<div class="w-2 h-2 rounded-full bg-on-surface"></div>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-outline mb-1">Điểm đi (10:00 - 12/10/2023)</p>
+<p class="font-body-lg text-body-lg text-on-surface font-medium">Kho Tổng KV Miền Bắc</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">KCN Tiên Sơn, Bắc Ninh</p>
+</div>
+</div>
+<!-- Destination -->
+<div class="flex gap-md relative">
+<div class="w-6 h-6 rounded-full bg-surface-container-lowest border-2 border-primary flex items-center justify-center shrink-0 z-10 mt-1">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="location_on">location_on</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-primary mb-1 font-medium">Điểm đến dự kiến (15:30 - 12/10/2023)</p>
+<p class="font-body-lg text-body-lg text-on-surface font-medium">Trạm trung chuyển Hải Phòng</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Cảng Đình Vũ, Hải Phòng</p>
+</div>
+</div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant grid grid-cols-2 gap-md">
+<div>
+<p class="font-body-sm text-body-sm text-outline">Hàng hóa</p>
+<p class="font-body-lg text-body-lg text-on-surface mt-xs">Linh kiện điện tử (2.5 Tấn)</p>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-outline">Loại chuyến</p>
+<p class="font-body-lg text-body-lg text-on-surface mt-xs">Phân phối nội địa</p>
+</div>
+</div>
+</section>
+<!-- Small Map View -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col min-h-[300px]">
+<div class="p-sm bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center z-10">
+<span class="font-label-bold text-label-bold text-on-surface-variant ml-sm uppercase">Bản đồ trực tiếp</span>
+<button class="p-1 rounded text-outline hover:text-primary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="fullscreen">fullscreen</span>
+</button>
+</div>
+<div class="flex-1 relative bg-surface-dim">
+<!-- Map Placeholder based on Instructions -->
+<div class="w-full h-full bg-cover bg-center" data-alt="A clean, minimalist digital map interface showing a logistical route from Bac Ninh to Hai Phong in Vietnam. The map uses a light-mode color palette with subtle grey landmasses, faint blue water bodies, and a distinct, sharp primary blue line indicating the driving route. Minimalist location pins mark the start and end points. The style is highly technical, interface-focused, and suitable for a high-end enterprise dashboard, lacking any real-world satellite imagery clutter." data-location="Bac Ninh to Hai Phong, Vietnam" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAb9HhPiXoRIj9OrNl_XbAQmvuWK6dc39TMZqvCjm_Sd1rp7NW2w_TuMngxqsDIKV5H4ICTpRIV35uQ9yikukDv0X56aELiYo8aNsk6WjznHjLuWdc8D5GywFDf6R2SsdPk3X7wQhH3x3ad9oSbVEC3JgLP3jhnOmLKd4CDuGLEyUuUXc7ndFNKchWFOPrvIVQV6wpREx3BSXwmU-HFYOH0kcWOjG5UdqsoNhg1D-kpxXRFaTaMP4ZY-aM-CKss-CKiMh12hkexfl4')"></div>
+<!-- Overlay for active status -->
+<div class="absolute bottom-md left-md right-md bg-surface-container-lowest/90 backdrop-blur-sm border border-outline-variant rounded-lg p-sm flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="speed">speed</span>
+<div>
+<p class="font-body-sm text-body-sm text-outline leading-tight">Tốc độ hiện tại</p>
+<p class="font-data-mono text-data-mono text-on-surface">65 km/h</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body-sm text-body-sm text-outline leading-tight">Còn lại</p>
+<p class="font-data-mono text-data-mono text-primary font-bold">45 km</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Internal Notes / Ghi chú -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
+<h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit_note">edit_note</span>
+                        Ghi chú nội bộ
+                    </h2>
+<div class="bg-surface-container-low p-md rounded border border-outline-variant border-dashed">
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                            Chú ý: Hàng dễ vỡ. Tài xế cần kiểm tra kỹ chốt cửa thùng trước khi di chuyển. Liên hệ kho Hải Phòng số 090xxxxxxx trước khi đến 30 phút để chuẩn bị bến đỗ dỡ hàng.
+                        </p>
+</div>
+</section>
+</div>
+<!-- RIGHT COLUMN: Entities & Actions (Span 4) -->
+<div class="md:col-span-4 flex flex-col gap-md md:gap-lg">
+<!-- Vehicle Assigned Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+<h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-md border-b border-outline-variant pb-xs">Xe điều động</h2>
+<div class="flex gap-md">
+<div class="w-20 h-20 rounded border border-outline-variant overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A front three-quarter view of a clean, modern commercial delivery truck parked in a well-lit logistics hub. The truck is painted in a neutral white color with subtle blue corporate branding accents. The lighting is bright and even, simulating a professional daytime environment. The overall aesthetic is industrial, reliable, and highly detailed, fitting a high-end fleet management software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwQEywfTmzhUY8Mz-x-rmjlCvopX2i6-A998QxgNR3V2v5hhNrhsUfR1OwI4Td0tvTXPRvRRJqJLF7GNIBMPpe40cV85yioj5IMMcw7_hINKFrDJio9XFWR21Xrv-Ig0f1xypqiAPi0mALegI9XVaHN41gp3u7JN8daRSdPEFMxqEUGG5Imbx_3XnCXUrX7scgQB7PYvPJICNYhprHhaXKm-pTIbdFQ6vtxASlF_PGIs9gpgCBSVdJGQX-tzS17A8B7YU_j4okdLQ"/>
+</div>
+<div class="flex flex-col justify-center">
+<span class="font-data-mono text-[18px] font-bold text-on-surface tracking-tight bg-surface px-2 py-1 rounded border border-outline-variant inline-block w-fit mb-xs">29C-123.45</span>
+<p class="font-body-sm text-body-sm text-outline">Hino 500 Series - 8 Tấn</p>
+<p class="font-body-sm text-body-sm text-primary mt-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                                Tình trạng tốt
+                            </p>
+</div>
+</div>
+</section>
+<!-- Driver Assigned Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+<h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-md border-b border-outline-variant pb-xs">Tài xế phụ trách</h2>
+<div class="flex items-center gap-md mb-md">
+<div class="w-12 h-12 rounded-full border border-outline-variant overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged male truck driver wearing a clean, dark blue uniform shirt. He has a friendly, reliable expression and is situated against a blurred, neutral grey background to ensure focus on his face. The lighting is soft and flattering studio light, creating a clean, trustworthy corporate portrait suitable for an enterprise logistics platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhzQHGE-G60HcEpW4krA-N3qHnryIDnoKoiUEC-K5BD-la_dI5KQwrjdApNuGGAyPOlQXOuABXh4RcQgKLS4ee8s6tuqgU5_iNcbz6Ajp4uunHc55hPcBLlMaIkNsh-mI426AAhEnNdGInvVZ7iEN2u6Db8YVshSJn1DBkt1JbIwpQbicfDcPa0Auccu7ja-sAeu8M_cQudF_qeYLhfjn0iU2ryHWgEZ7ACWEdSJITtIMSdeW3Fy7yw39Kmtl6W7B1FznYPYkjhu8"/>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-medium text-on-surface">Nguyễn Văn A</p>
+<p class="font-body-sm text-body-sm text-outline">ID: DRV-8842</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 flex justify-center items-center gap-xs py-2 px-3 border border-outline-variant rounded bg-surface-container-low hover:bg-surface-container transition-colors text-on-surface">
+<span class="material-symbols-outlined text-[18px]" data-icon="call">call</span>
+<span class="font-label-bold text-label-bold">Gọi</span>
+</button>
+<button class="flex-1 flex justify-center items-center gap-xs py-2 px-3 border border-outline-variant rounded bg-surface-container-low hover:bg-surface-container transition-colors text-on-surface">
+<span class="material-symbols-outlined text-[18px]" data-icon="chat">chat</span>
+<span class="font-label-bold text-label-bold">Nhắn tin</span>
+</button>
+</div>
+</section>
+<!-- Action Panel (Bottom Right) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm sticky top-20">
+<h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-xs">Hành động</h2>
+<button class="w-full flex items-center justify-center gap-sm bg-primary text-on-primary py-3 px-4 rounded-lg font-label-bold text-label-bold hover:bg-surface-tint transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="task_alt">task_alt</span>
+                        Xác nhận hoàn thành
+                    </button>
+<button class="w-full flex items-center justify-center gap-sm border border-outline text-on-surface py-3 px-4 rounded-lg font-label-bold text-label-bold hover:bg-surface-container-low transition-colors focus:outline-none focus:ring-2 focus:ring-outline focus:ring-offset-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+                        Chỉnh sửa phiếu
+                    </button>
+<div class="h-px bg-outline-variant my-xs"></div>
+<button class="w-full flex items-center justify-center gap-sm text-error py-2 px-4 rounded-lg font-label-bold text-label-bold hover:bg-error-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="cancel">cancel</span>
+                        Hủy phiếu điều xe
+                    </button>
+</section>
+</div>
+</div>
+</main>
+</body></html>

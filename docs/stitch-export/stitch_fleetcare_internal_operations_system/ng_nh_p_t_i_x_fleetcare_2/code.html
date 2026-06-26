@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FleetCare - Đăng nhập tài xế</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#d5e0f8",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-background": "#191c1e",
+                        "tertiary": "#006947",
+                        "on-primary-container": "#fefcff",
+                        "surface": "#f7f9fb",
+                        "primary": "#0058be",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#586377",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "outline": "#727785",
+                        "on-surface-variant": "#424754",
+                        "on-tertiary-container": "#f5fff6",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed": "#002113",
+                        "secondary-fixed": "#d8e3fb",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed": "#6ffbbe",
+                        "inverse-primary": "#adc6ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary": "#545f73",
+                        "on-secondary-fixed": "#111c2d",
+                        "surface-variant": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-fixed": "#001a42",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#2170e4",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "surface-container": "#eceef0",
+                        "on-surface": "#191c1e",
+                        "tertiary-container": "#00855b",
+                        "surface-container-low": "#f2f4f6",
+                        "primary-fixed": "#d8e2ff",
+                        "outline-variant": "#c2c6d6",
+                        "surface-tint": "#005ac2",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "container-max": "1440px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-bold": ["Inter"],
+                        "data-mono": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-bold": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen flex text-on-surface antialiased selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<!-- Split Layout Container -->
+<div class="flex w-full min-h-screen">
+<!-- Left Graphic Panel (Hidden on Mobile) -->
+<div class="hidden lg:flex lg:w-1/2 relative bg-surface-dim overflow-hidden items-center justify-center border-r border-outline-variant">
+<!-- Background Image -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A striking, highly detailed, professional photograph of a modern logistics fleet terminal at dawn. The scene features clean, white commercial transport trucks lined up in a pristine, highly organized logistics yard. The lighting is cool, crisp, and bright, casting long subtle shadows and reflecting a modern, efficient, and reliable industrial operation. The aesthetic aligns with a premium B2B fleet management software brand in a light mode palette, emphasizing structure, clarity, and industrial scale." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCQDKH-6TGLOLC7sjsBoUfGdYdKbwtwZeZsOiTXlrMHrVw9fJX2d3NRnyAnY8jfjuYl1OVnPeQWEkMj_NRbou_eTOifqynhUSbrWlqGfc9m8tD_yIchntz2Mk8dxF7c8Evxq79g2RA5EBcKkycSmYnShPOyBSNjS72BDUekesS-gKcIhVz9r4zQ9tCVUeowZh7HLzUWs661rAxTSaGPAq3bf4RGyX7azH1T1dg697b7pEPob9MC2oZQPQYjbqWEk9NdiC9kLKxGimM')"></div>
+<!-- Overlay to ensure text/brand elements pop if added over image -->
+<div class="absolute inset-0 bg-surface-container-highest/30 backdrop-blur-[2px]"></div>
+<!-- Brand Badge over image -->
+<div class="relative z-10 flex flex-col items-center p-xl bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant rounded-xl shadow-lg max-w-sm text-center">
+<span class="material-symbols-outlined text-primary mb-md" style="font-size: 48px; font-variation-settings: 'FILL' 1;">local_shipping</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-sm">Mạng lưới tin cậy</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kết nối tài xế và hệ thống điều hành để vận chuyển an toàn, đúng giờ.</p>
+</div>
+</div>
+<!-- Right Login Panel -->
+<div class="w-full lg:w-1/2 flex flex-col justify-center items-center p-md md:p-xl bg-surface-container-lowest">
+<div class="w-full max-w-md">
+<!-- Header / Brand -->
+<div class="flex flex-col items-center lg:items-start mb-xl">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-primary" style="font-size: 32px; font-variation-settings: 'FILL' 1;">route</span>
+<h1 class="font-display-lg text-display-lg text-primary font-bold tracking-tight">FleetCare</h1>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Đăng nhập tài xế</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm">Truy cập lịch trình và báo cáo chuyến đi</p>
+</div>
+<!-- Login Form -->
+<form class="space-y-lg w-full" onsubmit="event.preventDefault();">
+<!-- Phone Number Input -->
+<div class="space-y-xs relative group">
+<label class="font-label-bold text-label-bold text-on-surface-variant block" for="phone">Số điện thoại</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-md text-outline group-focus-within:text-primary transition-colors">phone_iphone</span>
+<input class="w-full h-14 pl-[48px] pr-md bg-surface-container-lowest border border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary-fixed-dim outline-none transition-all font-body-lg text-body-lg text-on-surface placeholder:text-outline/70" id="phone" placeholder="Nhập số điện thoại của bạn" required="" type="tel"/>
+</div>
+</div>
+<!-- PIN Input -->
+<div class="space-y-xs relative group">
+<div class="flex justify-between items-center">
+<label class="font-label-bold text-label-bold text-on-surface-variant block" for="pin">Mã PIN</label>
+<a class="font-label-bold text-label-bold text-primary hover:text-on-primary-fixed-variant transition-colors" href="#">Quên PIN?</a>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-md text-outline group-focus-within:text-primary transition-colors">dialpad</span>
+<input class="w-full h-14 pl-[48px] pr-md bg-surface-container-lowest border border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary-fixed-dim outline-none transition-all font-body-lg text-body-lg text-on-surface tracking-widest placeholder:tracking-normal placeholder:text-outline/70" id="pin" placeholder="••••••" required="" type="password"/>
+<button aria-label="Hiện mật khẩu" class="absolute right-md text-outline hover:text-on-surface transition-colors focus:outline-none" type="button">
+<span class="material-symbols-outlined">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-sm">
+<button class="w-full h-14 flex items-center justify-center gap-sm bg-primary text-on-primary rounded-lg font-label-bold text-label-bold hover:bg-on-primary-fixed-variant focus:ring-4 focus:ring-primary-fixed-dim transition-all active:scale-[0.98] shadow-sm" type="submit">
+<span>Đăng nhập hệ thống</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Footer Support Note -->
+<div class="mt-xl pt-lg border-t border-outline-variant/50 text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-outline mb-xs" style="font-size: 20px;">headset_mic</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cần hỗ trợ kỹ thuật? <br class="md:hidden"/>Liên hệ <a class="text-primary font-medium hover:underline" href="#">Phòng điều hành</a></p>
+</div>
+</div>
+</div>
+</div>
+</body></html>
