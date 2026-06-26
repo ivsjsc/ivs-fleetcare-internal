@@ -32,7 +32,41 @@ const statusVariantMap: Record<string, BadgeProps['variant']> = {
   NO_DATA: 'default',
 };
 
+const statusLabelMap: Record<string, string> = {
+  AVAILABLE: 'Sẵn sàng',
+  IN_TRIP: 'Đang đi',
+  LOADING: 'Đang bốc dỡ',
+  MAINTENANCE: 'Bảo trì',
+  LOST_SIGNAL: 'Mất tín hiệu',
+  ACTIVE: 'Hoạt động',
+  INACTIVE: 'Ngưng hoạt động',
+  DRAFT: 'Nháp',
+  ASSIGNED: 'Đã phân công',
+  DRIVER_ACCEPTED: 'Tài xế đã nhận',
+  ARRIVED_PICKUP: 'Đến điểm lấy',
+  LOADED: 'Đã bốc hàng',
+  IN_TRANSIT: 'Đang vận chuyển',
+  ARRIVED_DROPOFF: 'Đến điểm giao',
+  COMPLETED: 'Hoàn tất',
+  CANCELLED: 'Đã hủy',
+  SCHEDULED: 'Đã lên lịch',
+  IN_PROGRESS: 'Đang xử lý',
+  PENDING: 'Chờ duyệt',
+  APPROVED: 'Đã duyệt',
+  REJECTED: 'Từ chối',
+  ONLINE: 'Trực tuyến',
+  DELAYED: 'Trễ tín hiệu',
+  NO_DATA: 'Chưa có dữ liệu',
+};
+
 export const StatusBadge = ({ status, ...props }: StatusBadgeProps) => {
   const variant = statusVariantMap[status] || 'default';
-  return <Badge variant={variant} {...props}>{status}</Badge>;
+  const label = statusLabelMap[status] || status;
+
+  return (
+    <Badge variant={variant} {...props}>
+      <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-current" />
+      {label}
+    </Badge>
+  );
 };
