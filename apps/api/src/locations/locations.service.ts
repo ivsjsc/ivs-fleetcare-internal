@@ -1,25 +1,45 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { PrismaService } from "../prisma/prisma.service";
 import { CreateLocationDto, UpdateLocationDto } from "./dto/location.dto";
 
 @Injectable()
 export class LocationsService {
+  constructor(private readonly prisma: PrismaService) {}
+
   findAll() {
-    return { endpoint: "locations.findAll", implemented: false };
+    return this.prisma.location.findMany({
+      orderBy: { createdAt: "desc" },
+    });
   }
 
-  findOne(id: string) {
-    return { endpoint: "locations.findOne", id, implemented: false };
+  async findOne(id: string) {
+    const location = await this.prisma.location.findUnique({
+      where: { id },
+    });
+
+    if (!location) {
+      throw new NotFoundException("Location not found");
+    }
+
+    return location;
   }
 
   create(dto: CreateLocationDto) {
-    return { endpoint: "locations.create", dto, implemented: false };
+    return this.prisma.location.create({
+      data: dto,
+    });
   }
 
   update(id: string, dto: UpdateLocationDto) {
-    return { endpoint: "locations.update", id, dto, implemented: false };
+    return this.prisma.location.update({
+      where: { id },
+      data: dto,
+    });
   }
 
   remove(id: string) {
-    return { endpoint: "locations.remove", id, implemented: false };
+    return this.prisma.location.delete({
+      where: { id },
+    });
   }
 }

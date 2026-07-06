@@ -5,4 +5,5 @@ export interface RequestUser {
   organizationId: string;
   email: string;
   role: UserRole;
+  name?: string;
 }

@@ -6,8 +6,10 @@ import { getFleetVehicleListViewModel } from '@/lib/fleet-repository';
 import { formatDateTime } from '@/lib/format';
 import { gpsSourceLabels } from '@/lib/labels';
 
-export default function VehiclesPage() {
-  const { vehicles } = getFleetVehicleListViewModel();
+export const dynamic = 'force-dynamic';
+
+export default async function VehiclesPage() {
+  const { vehicles } = await getFleetVehicleListViewModel();
 
   return (
     <PageSection

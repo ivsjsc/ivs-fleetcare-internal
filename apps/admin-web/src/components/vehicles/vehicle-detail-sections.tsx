@@ -134,7 +134,7 @@ export function VehicleDetailSections({
             ]}
             data={expenses}
             getRowKey={(expense) => expense.id}
-            emptyMessage="Xe này chưa có chi phí mock."
+            emptyMessage="Xe này chưa có chi phí."
           />
         </Card>
 
@@ -161,7 +161,7 @@ export function VehicleDetailSections({
             ]}
             data={maintenanceAlerts}
             getRowKey={(alert) => alert.id}
-            emptyMessage="Xe này chưa có cảnh báo bảo trì mock."
+            emptyMessage="Xe này chưa có cảnh báo bảo trì."
           />
         </Card>
       </section>
@@ -172,7 +172,7 @@ export function VehicleDetailSections({
           <Badge variant="info">{vehicle.type}</Badge>
           <Badge variant="default">{vehicle.plateNumber}</Badge>
           <Badge variant="default">Mã nội bộ {vehicle.code}</Badge>
-          <Badge variant="default">Mock data</Badge>
+          <Badge variant="default">Dữ liệu thật</Badge>
         </div>
       </Card>
     </div>

@@ -1,33 +1,111 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { PrismaService } from "../prisma/prisma.service";
 import { CreateVehicleDto, UpdateVehicleDto } from "./dto/vehicle.dto";
 
 @Injectable()
 export class VehiclesService {
-  findAll() {
-    return { endpoint: "vehicles.findAll", implemented: false };
+  constructor(private readonly prisma: PrismaService) {}
+
+  async findAll() {
+    const vehicles = await this.prisma.vehicle.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+
+    return Promise.all(vehicles.map((vehicle) => this.hydrateVehicle(vehicle)));
   }
 
-  findOne(id: string) {
-    return { endpoint: "vehicles.findOne", id, implemented: false };
+  async findOne(id: string) {
+    const vehicle = await this.prisma.vehicle.findUnique({
+      where: { id },
+    });
+
+    if (!vehicle) {
+      throw new NotFoundException("Vehicle not found");
+    }
+
+    return this.hydrateVehicle(vehicle);
   }
 
-  create(dto: CreateVehicleDto) {
-    return { endpoint: "vehicles.create", dto, implemented: false };
+  async create(dto: CreateVehicleDto) {
+    return this.prisma.vehicle.create({
+      data: dto,
+    });
   }
 
-  update(id: string, dto: UpdateVehicleDto) {
-    return { endpoint: "vehicles.update", id, dto, implemented: false };
+  async update(id: string, dto: UpdateVehicleDto) {
+    return this.prisma.vehicle.update({
+      where: { id },
+      data: dto,
+    });
   }
 
-  remove(id: string) {
-    return { endpoint: "vehicles.remove", id, implemented: false };
+  async remove(id: string) {
+    return this.prisma.vehicle.delete({
+      where: { id },
+    });
   }
 
-  getCurrentLocation(id: string) {
+  async getCurrentLocation(id: string) {
+    const latestLocation = await this.prisma.vehicleLocation.findFirst({
+      where: { vehicleId: id },
+      orderBy: { timestamp: "desc" },
+    });
+
+    const gpsDevice = await this.prisma.gPSDevice.findUnique({
+      where: { vehicleId: id },
+    });
+
     return {
-      endpoint: "vehicles.getCurrentLocation",
-      id,
-      implemented: false,
+      vehicleId: id,
+      latestLocation,
+      gpsDevice,
+    };
+  }
+
+  private async hydrateVehicle(vehicle: {
+    id: string;
+    organizationId: string;
+    plateNumber: string;
+    vehicleType: string;
+    make: string | null;
+    model: string | null;
+    year: number | null;
+    status: string;
+    gpsDeviceId: string | null;
+    createdAt: Date;
+    updatedAt: Date;
+  }) {
+    const [latestLocation, currentOrder, gpsDevice] = await Promise.all([
+      this.prisma.vehicleLocation.findFirst({
+        where: { vehicleId: vehicle.id },
+        orderBy: { timestamp: "desc" },
+      }),
+      this.prisma.dispatchOrder.findFirst({
+        where: {
+          vehicleId: vehicle.id,
+          status: {
+            notIn: ["COMPLETED", "CANCELLED"],
+          },
+        },
+        orderBy: { updatedAt: "desc" },
+        include: {
+          driver: true,
+          pickupLocation: true,
+          deliveryLocation: true,
+        },
+      }),
+      vehicle.gpsDeviceId
+        ? this.prisma.gPSDevice.findUnique({
+            where: { vehicleId: vehicle.id },
+          })
+        : Promise.resolve(null),
+    ]);
+
+    return {
+      ...vehicle,
+      latestLocation,
+      currentOrder,
+      gpsDevice,
     };
   }
 }

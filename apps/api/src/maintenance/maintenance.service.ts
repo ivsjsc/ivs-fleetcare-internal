@@ -1,4 +1,5 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { PrismaService } from "../prisma/prisma.service";
 import {
   CreateMaintenanceRecordDto,
   UpdateMaintenanceRecordDto,
@@ -6,23 +7,46 @@ import {
 
 @Injectable()
 export class MaintenanceService {
+  constructor(private readonly prisma: PrismaService) {}
+
   findAll() {
-    return { endpoint: "maintenance.findAll", implemented: false };
+    return this.prisma.maintenanceRecord.findMany({
+      orderBy: { date: "desc" },
+      include: {
+        vehicle: true,
+      },
+    });
   }
 
-  findOne(id: string) {
-    return { endpoint: "maintenance.findOne", id, implemented: false };
+  async findOne(id: string) {
+    const record = await this.prisma.maintenanceRecord.findUnique({
+      where: { id },
+      include: { vehicle: true },
+    });
+
+    if (!record) {
+      throw new NotFoundException("Maintenance record not found");
+    }
+
+    return record;
   }
 
   create(dto: CreateMaintenanceRecordDto) {
-    return { endpoint: "maintenance.create", dto, implemented: false };
+    return this.prisma.maintenanceRecord.create({
+      data: dto,
+    });
   }
 
   update(id: string, dto: UpdateMaintenanceRecordDto) {
-    return { endpoint: "maintenance.update", id, dto, implemented: false };
+    return this.prisma.maintenanceRecord.update({
+      where: { id },
+      data: dto,
+    });
   }
 
   remove(id: string) {
-    return { endpoint: "maintenance.remove", id, implemented: false };
+    return this.prisma.maintenanceRecord.delete({
+      where: { id },
+    });
   }
 }

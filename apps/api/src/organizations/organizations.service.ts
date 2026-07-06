@@ -1,4 +1,6 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { Prisma } from "@prisma/client";
+import { PrismaService } from "../prisma/prisma.service";
 import {
   CreateOrganizationDto,
   UpdateOrganizationDto,
@@ -6,23 +8,50 @@ import {
 
 @Injectable()
 export class OrganizationsService {
+  constructor(private readonly prisma: PrismaService) {}
+
   findAll() {
-    return { endpoint: "organizations.findAll", implemented: false };
+    return this.prisma.organization.findMany({
+      orderBy: { createdAt: "desc" },
+    });
   }
 
-  findOne(id: string) {
-    return { endpoint: "organizations.findOne", id, implemented: false };
+  async findOne(id: string) {
+    const organization = await this.prisma.organization.findUnique({
+      where: { id },
+    });
+
+    if (!organization) {
+      throw new NotFoundException("Organization not found");
+    }
+
+    return organization;
   }
 
   create(dto: CreateOrganizationDto) {
-    return { endpoint: "organizations.create", dto, implemented: false };
+    return this.prisma.organization.create({
+      data: {
+        name: dto.name,
+        contactInfo: dto.contactInfo,
+        settings: dto.settings as Prisma.InputJsonValue | undefined,
+      },
+    });
   }
 
   update(id: string, dto: UpdateOrganizationDto) {
-    return { endpoint: "organizations.update", id, dto, implemented: false };
+    return this.prisma.organization.update({
+      where: { id },
+      data: {
+        name: dto.name,
+        contactInfo: dto.contactInfo,
+        settings: dto.settings as Prisma.InputJsonValue | undefined,
+      },
+    });
   }
 
   remove(id: string) {
-    return { endpoint: "organizations.remove", id, implemented: false };
+    return this.prisma.organization.delete({
+      where: { id },
+    });
   }
 }

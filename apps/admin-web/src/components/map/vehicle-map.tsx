@@ -1,6 +1,16 @@
+'use client';
+
+import { useEffect, useMemo } from 'react';
+import L from 'leaflet';
+import {
+  MapContainer,
+  Marker,
+  Popup,
+  TileLayer,
+  useMap,
+} from 'react-leaflet';
 import { StatusBadge } from '@fleetcare/ui';
 import { FleetVehicle } from '@/lib/fleet-repository';
-import { VehicleMarker } from './vehicle-marker';
 
 type VehicleMapProps = {
   vehicles: FleetVehicle[];
@@ -15,69 +25,149 @@ export function VehicleMap({
   isLoading = false,
   getVehicleHref,
 }: VehicleMapProps) {
+  const center = useMemo(() => getMapCenter(vehicles), [vehicles]);
+  const bounds = useMemo(() => getMapBounds(vehicles), [vehicles]);
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-[440px] items-center justify-center rounded-lg border border-slate-200 bg-white md:min-h-[640px]">
+        <p className="text-sm font-semibold text-slate-600">Đang tải bản đồ thật</p>
+      </div>
+    );
+  }
+
+  if (vehicles.length === 0) {
+    return (
+      <div className="flex min-h-[440px] items-center justify-center rounded-lg border border-slate-200 bg-white md:min-h-[640px]">
+        <p className="text-sm font-semibold text-slate-600">
+          Không có xe phù hợp bộ lọc
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="relative min-h-[440px] overflow-hidden rounded-lg border border-slate-200 bg-slate-100 md:min-h-[640px]">
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,#dbe4ee_1px,transparent_1px),linear-gradient(#dbe4ee_1px,transparent_1px)] bg-[size:56px_56px]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_22%_30%,rgba(59,130,246,0.16),transparent_24%),radial-gradient(circle_at_68%_62%,rgba(16,185,129,0.14),transparent_26%)]" />
-      <div className="absolute left-[8%] right-[12%] top-[38%] h-3 -rotate-6 rounded-full bg-slate-300/80" />
-      <div className="absolute bottom-[18%] left-[18%] right-[8%] h-3 rotate-12 rounded-full bg-slate-300/80" />
-      <div className="absolute bottom-[12%] top-[16%] left-[45%] w-3 rotate-3 rounded-full bg-slate-300/80" />
-      <div className="absolute inset-6 rounded-xl border border-white/80 bg-white/25" />
-
-      <div className="absolute left-5 top-5 rounded-md border border-slate-200 bg-white/95 px-3 py-2 shadow-sm">
+      <MapContainer
+        center={center}
+        zoom={11}
+        className="h-[440px] w-full md:h-[640px]"
+        scrollWheelZoom
+      >
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        <FitBounds bounds={bounds} />
+        {vehicles.map((vehicle) => (
+          <Marker
+            key={vehicle.id}
+            position={[vehicle.latitude, vehicle.longitude]}
+            icon={createVehicleIcon(vehicle, vehicle.id === selectedVehicleId)}
+          >
+            <Popup>
+              <div className="space-y-1">
+                <p className="font-semibold text-slate-950">{vehicle.code}</p>
+                <p className="text-sm text-slate-600">{vehicle.plateNumber}</p>
+                <StatusBadge status={vehicle.status} />
+                <a
+                  href={getVehicleHref(vehicle.id)}
+                  className="mt-2 inline-block text-sm font-medium text-navy-700"
+                >
+                  Xem chi tiết
+                </a>
+              </div>
+            </Popup>
+          </Marker>
+        ))}
+      </MapContainer>
+      <div className="pointer-events-none absolute left-4 top-4 rounded-md border border-slate-200 bg-white/95 px-3 py-2 shadow-sm">
         <p className="text-xs font-semibold uppercase text-slate-500">
-          Khu vực vận hành
+          Bản đồ thật
         </p>
         <p className="text-sm font-semibold text-slate-950">
-          TP.HCM · Bình Dương · Đồng Nai
+          OpenStreetMap live tiles
         </p>
       </div>
-
-      <div className="absolute right-5 top-5 flex gap-2 rounded-md border border-slate-200 bg-white/95 px-3 py-2 shadow-sm">
-        <StatusBadge status="ONLINE" />
-        <span className="text-xs font-medium text-slate-500">
-          Bản đồ mock
-        </span>
-      </div>
-
-      {isLoading ? <MapLoadingState /> : null}
-
-      {!isLoading && vehicles.length === 0 ? <MapEmptyState /> : null}
-
-      {!isLoading
-        ? vehicles.map((vehicle) => (
-            <VehicleMarker
-              key={vehicle.id}
-              href={getVehicleHref(vehicle.id)}
-              vehicle={vehicle}
-              selected={vehicle.id === selectedVehicleId}
-            />
-          ))
-        : null}
     </div>
   );
 }
 
-function MapLoadingState() {
-  return (
-    <div className="absolute inset-x-6 bottom-6 rounded-lg border border-slate-200 bg-white/95 p-4 shadow-sm">
-      <p className="text-sm font-semibold text-slate-950">Đang tải bản đồ mock</p>
-      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-        <div className="h-full w-1/3 rounded-full bg-navy-600" />
-      </div>
-    </div>
-  );
+function FitBounds({ bounds }: { bounds: L.LatLngBoundsExpression }) {
+  const map = useMap();
+
+  useEffect(() => {
+    map.fitBounds(bounds, { padding: [32, 32] });
+  }, [bounds, map]);
+
+  return null;
 }
 
-function MapEmptyState() {
-  return (
-    <div className="absolute inset-x-6 bottom-6 rounded-lg border border-slate-200 bg-white/95 p-4 shadow-sm">
-      <p className="text-sm font-semibold text-slate-950">
-        Không có xe phù hợp bộ lọc
-      </p>
-      <p className="mt-1 text-sm text-slate-500">
-        Đặt lại bộ lọc hoặc chọn ít điều kiện hơn để xem xe trên bản đồ mock.
-      </p>
-    </div>
-  );
+function createVehicleIcon(vehicle: FleetVehicle, selected: boolean) {
+  const color =
+    vehicle.status === 'IN_TRIP'
+      ? '#2563eb'
+      : vehicle.status === 'MAINTENANCE'
+        ? '#dc2626'
+        : vehicle.status === 'LOADING'
+          ? '#f59e0b'
+          : vehicle.status === 'LOST_SIGNAL'
+            ? '#334155'
+            : '#16a34a';
+
+  return L.divIcon({
+    className: '',
+    html: `
+      <div style="
+        width: 34px;
+        height: 34px;
+        border-radius: 9999px;
+        background: ${color};
+        border: 3px solid white;
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 10px;
+        font-weight: 700;
+        transform: ${selected ? 'scale(1.15)' : 'scale(1)'};
+      ">
+        ${vehicle.markerLabel}
+      </div>
+    `,
+    iconSize: [34, 34],
+    iconAnchor: [17, 17],
+  });
+}
+
+function getMapCenter(vehicles: FleetVehicle[]): [number, number] {
+  if (!vehicles.length) {
+    return [10.8231, 106.6297];
+  }
+
+  const latitude =
+    vehicles.reduce((sum, vehicle) => sum + vehicle.latitude, 0) / vehicles.length;
+  const longitude =
+    vehicles.reduce((sum, vehicle) => sum + vehicle.longitude, 0) /
+    vehicles.length;
+
+  return [latitude, longitude];
+}
+
+function getMapBounds(vehicles: FleetVehicle[]): L.LatLngBoundsExpression {
+  if (!vehicles.length) {
+    return [
+      [10.8231, 106.6297],
+      [10.8231, 106.6297],
+    ];
+  }
+
+  const lats = vehicles.map((vehicle) => vehicle.latitude);
+  const lngs = vehicles.map((vehicle) => vehicle.longitude);
+
+  return [
+    [Math.min(...lats), Math.min(...lngs)],
+    [Math.max(...lats), Math.max(...lngs)],
+  ];
 }

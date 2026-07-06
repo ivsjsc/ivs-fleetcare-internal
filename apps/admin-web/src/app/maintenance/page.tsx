@@ -1,11 +1,15 @@
 import { StatusBadge } from '@fleetcare/ui';
 import { DataTable } from '@/components/data-table';
 import { PageSection } from '@/components/page-section';
+import { getFleetCollections } from '@/lib/fleet-repository';
 import { formatCurrency, formatDateTime } from '@/lib/format';
 import { maintenanceTypeLabels } from '@/lib/labels';
-import { maintenanceAlerts } from '@/mock/maintenance-alerts';
 
-export default function MaintenancePage() {
+export const dynamic = 'force-dynamic';
+
+export default async function MaintenancePage() {
+  const { maintenanceAlerts } = await getFleetCollections();
+
   return (
     <PageSection
       title="Bảo trì"

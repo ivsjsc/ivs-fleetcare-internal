@@ -2,25 +2,19 @@ import { Button, Card, StatusBadge } from '@fleetcare/ui';
 import { DataTable } from '@/components/data-table';
 import { MetricCard } from '@/components/metric-card';
 import { PageSection } from '@/components/page-section';
-import {
-  dashboardMetrics,
-  dispatchOrders,
-  maintenanceAlerts,
-  vehicles,
-} from '@/mock/fleet-data';
+import { getFleetDashboardViewModel } from '@/lib/fleet-repository';
 import { formatCurrency, formatDateTime } from '@/lib/format';
 
-export default function DashboardPage() {
-  const activeOrders = dispatchOrders.filter((order) =>
-    ['ASSIGNED', 'DRIVER_ACCEPTED', 'LOADED', 'IN_TRANSIT'].includes(
-      order.status,
-    ),
-  );
+export const dynamic = 'force-dynamic';
+
+export default async function DashboardPage() {
+  const { metrics, activeOrders, maintenanceAlerts, vehicles, recentExpenses } =
+    await getFleetDashboardViewModel();
 
   return (
     <div className="space-y-6">
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {dashboardMetrics.map((metric) => (
+        {metrics.map((metric) => (
           <MetricCard key={metric.label} metric={metric} />
         ))}
       </section>
@@ -86,7 +80,7 @@ export default function DashboardPage() {
             Tình trạng đội xe
           </h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {vehicles.slice(0, 4).map((vehicle) => (
+            {vehicles.map((vehicle) => (
               <div
                 key={vehicle.id}
                 className="rounded-md border border-slate-200 p-3"
@@ -106,7 +100,7 @@ export default function DashboardPage() {
           </div>
         </Card>
 
-        <PageSection title="Chi phí gần đây" description="Dữ liệu mock nội bộ.">
+        <PageSection title="Chi phí gần đây" description="Dữ liệu thật từ DB.">
           <DataTable
             columns={[
               { key: 'code', header: 'Mã' },
@@ -123,7 +117,7 @@ export default function DashboardPage() {
                 cell: (expense) => <StatusBadge status={expense.status} />,
               },
             ]}
-            data={dashboardMetrics[0].recentExpenses}
+            data={recentExpenses}
             getRowKey={(expense) => expense.id}
           />
         </PageSection>

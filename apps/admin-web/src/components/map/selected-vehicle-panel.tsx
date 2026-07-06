@@ -18,7 +18,7 @@ export function SelectedVehiclePanel({ vehicle }: SelectedVehiclePanelProps) {
         </h2>
         <p className="mt-3 text-sm text-slate-500">
           Bộ lọc hiện tại không trả về xe nào. Đặt lại bộ lọc để chọn xe trên
-          bản đồ mock.
+          bản đồ thật.
         </p>
         <div className="mt-5 grid gap-2">
           <Button disabled variant="secondary" className="w-full">
@@ -70,17 +70,17 @@ export function SelectedVehiclePanel({ vehicle }: SelectedVehiclePanelProps) {
           disabled
           variant="secondary"
           className="w-full"
-          title="Placeholder mock-only, chưa có điều hướng chuyến hiện tại."
+          title="Chưa có điều hướng chuyến hiện tại."
         >
-          Xem chuyến hiện tại (chưa triển khai)
+          Xem chuyến hiện tại
         </Button>
         <Button
           disabled
           variant="secondary"
           className="w-full"
-          title="Placeholder mock-only, chưa có tích hợp gọi điện."
+          title="Chưa có tích hợp gọi điện."
         >
-          Gọi tài xế (chưa triển khai)
+          Gọi tài xế
         </Button>
       </div>
     </Card>

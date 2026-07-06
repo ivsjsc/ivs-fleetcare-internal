@@ -1,44 +1,74 @@
 import { ExpenseStatus } from "@fleetcare/types";
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { PrismaService } from "../prisma/prisma.service";
 import { CreateExpenseDto, UpdateExpenseDto } from "./dto/expense.dto";
 
 @Injectable()
 export class ExpensesService {
+  constructor(private readonly prisma: PrismaService) {}
+
   findAll() {
-    return { endpoint: "expenses.findAll", implemented: false };
+    return this.prisma.expense.findMany({
+      orderBy: { date: "desc" },
+      include: {
+        vehicle: true,
+        driver: true,
+        dispatchOrder: true,
+      },
+    });
   }
 
-  findOne(id: string) {
-    return { endpoint: "expenses.findOne", id, implemented: false };
+  async findOne(id: string) {
+    const expense = await this.prisma.expense.findUnique({
+      where: { id },
+      include: {
+        vehicle: true,
+        driver: true,
+        dispatchOrder: true,
+      },
+    });
+
+    if (!expense) {
+      throw new NotFoundException("Expense not found");
+    }
+
+    return expense;
   }
 
   create(dto: CreateExpenseDto) {
-    return { endpoint: "expenses.create", dto, implemented: false };
+    return this.prisma.expense.create({
+      data: dto,
+    });
   }
 
   update(id: string, dto: UpdateExpenseDto) {
-    return { endpoint: "expenses.update", id, dto, implemented: false };
+    return this.prisma.expense.update({
+      where: { id },
+      data: dto,
+    });
   }
 
   remove(id: string) {
-    return { endpoint: "expenses.remove", id, implemented: false };
+    return this.prisma.expense.delete({
+      where: { id },
+    });
   }
 
   approve(id: string) {
-    return {
-      endpoint: "expenses.approve",
-      id,
-      status: ExpenseStatus.APPROVED,
-      implemented: false,
-    };
+    return this.prisma.expense.update({
+      where: { id },
+      data: {
+        status: ExpenseStatus.APPROVED,
+      },
+    });
   }
 
   reject(id: string) {
-    return {
-      endpoint: "expenses.reject",
-      id,
-      status: ExpenseStatus.REJECTED,
-      implemented: false,
-    };
+    return this.prisma.expense.update({
+      where: { id },
+      data: {
+        status: ExpenseStatus.REJECTED,
+      },
+    });
   }
 }

@@ -2,12 +2,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Button, Card, StatusBadge } from '@fleetcare/ui';
 import { VehicleDetailSections } from '@/components/vehicles/vehicle-detail-sections';
-import {
-  getFleetVehicleDetail,
-  getFleetVehicleStaticParams,
-} from '@/lib/fleet-repository';
+import { getFleetVehicleDetail } from '@/lib/fleet-repository';
 import { formatDateTime } from '@/lib/format';
 import { gpsSourceLabels, signalStatusLabels } from '@/lib/labels';
+
+export const dynamic = 'force-dynamic';
 
 type VehicleDetailPageProps = {
   params: {
@@ -15,12 +14,10 @@ type VehicleDetailPageProps = {
   };
 };
 
-export function generateStaticParams() {
-  return getFleetVehicleStaticParams();
-}
-
-export default function VehicleDetailPage({ params }: VehicleDetailPageProps) {
-  const detail = getFleetVehicleDetail(params.id);
+export default async function VehicleDetailPage({
+  params,
+}: VehicleDetailPageProps) {
+  const detail = await getFleetVehicleDetail(params.id);
 
   if (!detail) {
     notFound();
@@ -64,19 +61,11 @@ export default function VehicleDetailPage({ params }: VehicleDetailPageProps) {
           </div>
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
-          <Button
-            disabled
-            variant="secondary"
-            title="Placeholder mock-only, chưa có điều hướng chuyến hiện tại."
-          >
-            Xem chuyến hiện tại (chưa triển khai)
+          <Button disabled variant="secondary">
+            Xem chuyến hiện tại
           </Button>
-          <Button
-            disabled
-            variant="secondary"
-            title="Placeholder mock-only, chưa có tích hợp gọi điện."
-          >
-            Gọi tài xế (chưa triển khai)
+          <Button disabled variant="secondary">
+            Gọi tài xế
           </Button>
         </div>
       </Card>

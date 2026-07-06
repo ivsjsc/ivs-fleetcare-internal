@@ -1,11 +1,15 @@
 import { StatusBadge } from '@fleetcare/ui';
 import { DataTable } from '@/components/data-table';
 import { PageSection } from '@/components/page-section';
+import { getFleetCollections } from '@/lib/fleet-repository';
 import { formatCurrency, formatDate } from '@/lib/format';
 import { expenseTypeLabels } from '@/lib/labels';
-import { expenses } from '@/mock/expenses';
 
-export default function ExpensesPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function ExpensesPage() {
+  const { expenses } = await getFleetCollections();
+
   return (
     <PageSection
       title="Chi phí vận hành"

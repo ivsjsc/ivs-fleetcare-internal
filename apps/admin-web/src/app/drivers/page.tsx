@@ -1,9 +1,13 @@
 import { StatusBadge } from '@fleetcare/ui';
 import { DataTable } from '@/components/data-table';
 import { PageSection } from '@/components/page-section';
-import { drivers } from '@/mock/drivers';
+import { getFleetCollections } from '@/lib/fleet-repository';
 
-export default function DriversPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function DriversPage() {
+  const { drivers } = await getFleetCollections();
+
   return (
     <PageSection
       title="Danh sách tài xế"

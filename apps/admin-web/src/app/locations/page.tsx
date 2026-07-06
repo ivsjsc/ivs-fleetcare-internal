@@ -1,10 +1,14 @@
 import { Badge } from '@fleetcare/ui';
 import { DataTable } from '@/components/data-table';
 import { PageSection } from '@/components/page-section';
+import { getFleetCollections } from '@/lib/fleet-repository';
 import { locationTypeLabels } from '@/lib/labels';
-import { locations } from '@/mock/locations';
 
-export default function LocationsPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function LocationsPage() {
+  const { locations } = await getFleetCollections();
+
   return (
     <PageSection
       title="Địa điểm vận hành"

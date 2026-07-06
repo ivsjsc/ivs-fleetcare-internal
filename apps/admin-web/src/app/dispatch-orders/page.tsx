@@ -1,10 +1,14 @@
 import { Button, StatusBadge } from '@fleetcare/ui';
 import { DataTable } from '@/components/data-table';
 import { PageSection } from '@/components/page-section';
+import { getFleetCollections } from '@/lib/fleet-repository';
 import { formatDateTime } from '@/lib/format';
-import { dispatchOrders } from '@/mock/dispatch-orders';
 
-export default function DispatchOrdersPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function DispatchOrdersPage() {
+  const { dispatchOrders } = await getFleetCollections();
+
   return (
     <PageSection
       title="Danh sách phiếu điều xe"

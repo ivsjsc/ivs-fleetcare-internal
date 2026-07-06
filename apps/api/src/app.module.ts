@@ -1,7 +1,8 @@
-import { Module } from "@nestjs/common";
+import { MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
 import { APP_GUARD } from "@nestjs/core";
 import { AuthModule } from "./auth/auth.module";
+import { AuthMiddleware } from "./auth/auth.middleware";
 import { DispatchOrdersModule } from "./dispatch-orders/dispatch-orders.module";
 import { DriversModule } from "./drivers/drivers.module";
 import { ExpensesModule } from "./expenses/expenses.module";
@@ -37,10 +38,15 @@ import { VehiclesModule } from "./vehicles/vehicles.module";
   ],
   controllers: [],
   providers: [
+    AuthMiddleware,
     {
       provide: APP_GUARD,
       useClass: RolesGuard,
     },
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(AuthMiddleware).forRoutes("*");
+  }
+}
