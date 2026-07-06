@@ -13,16 +13,6 @@
         "source": "/",
         "destination": "/admin/",
         "type": 302
-      },
-      {
-        "source": "/admin",
-        "destination": "/admin/",
-        "type": 301
-      },
-      {
-        "source": "/driver",
-        "destination": "/driver/",
-        "type": 301
       }
     ]
   },
