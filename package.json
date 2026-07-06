@@ -10,6 +10,8 @@
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
+    "build:hosting": "node scripts/build-hosting.mjs",
+    "deploy:hosting": "npm run build:hosting && firebase deploy --only hosting",
     "lint": "turbo run lint",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",

@@ -1,3 +1,6 @@
+'use client';
+
+import { useSearchParams } from 'next/navigation';
 import { Card } from '@fleetcare/ui';
 import { SelectedVehiclePanel } from '@/components/map/selected-vehicle-panel';
 import { VehicleFilterPanel } from '@/components/map/vehicle-filter-panel';
@@ -8,11 +11,9 @@ import {
   getFleetMapViewModel,
 } from '@/lib/fleet-repository';
 
-type MapPageProps = {
-  searchParams?: FleetSearchParams;
-};
-
-export default function MapPage({ searchParams }: MapPageProps) {
+export default function MapPage() {
+  const searchParams = useSearchParams();
+  const query = toFleetSearchParams(searchParams);
   const {
     vehicles,
     selectedVehicle,
@@ -21,7 +22,7 @@ export default function MapPage({ searchParams }: MapPageProps) {
     hasActiveFilters,
     summary,
     isLoading,
-  } = getFleetMapViewModel(searchParams);
+  } = getFleetMapViewModel(query);
   const filterStateKey = JSON.stringify(filters);
   const selectedStateKey = selectedVehicle?.id ?? 'none';
 
@@ -60,4 +61,28 @@ export default function MapPage({ searchParams }: MapPageProps) {
       </section>
     </div>
   );
+}
+
+function toFleetSearchParams(
+  searchParams: ReturnType<typeof useSearchParams>,
+): FleetSearchParams {
+  const query: FleetSearchParams = {};
+
+  searchParams?.forEach((value, key) => {
+    const existing = query[key];
+
+    if (existing === undefined) {
+      query[key] = value;
+      return;
+    }
+
+    if (Array.isArray(existing)) {
+      existing.push(value);
+      return;
+    }
+
+    query[key] = [existing, value];
+  });
+
+  return query;
 }

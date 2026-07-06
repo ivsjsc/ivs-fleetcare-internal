@@ -1,20 +1,33 @@
 {
-  "firestore": {
-    "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
-  },
   "hosting": {
-    "public": "out",
+    "site": "vantai",
+    "public": "public",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
     ],
-    "rewrites": [
+    "cleanUrls": true,
+    "redirects": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/",
+        "destination": "/admin/",
+        "type": 302
+      },
+      {
+        "source": "/admin",
+        "destination": "/admin/",
+        "type": 301
+      },
+      {
+        "source": "/driver",
+        "destination": "/driver/",
+        "type": 301
       }
     ]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
   }
 }

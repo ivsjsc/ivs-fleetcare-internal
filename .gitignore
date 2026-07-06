@@ -7,3 +7,5 @@ build
 .env.production
 .DS_Store
 coverage
+public/
+**/out/
