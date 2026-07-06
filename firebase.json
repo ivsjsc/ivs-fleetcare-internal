@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "vantai",
+    "site": "driver-vantai",
     "public": "public",
     "ignore": [
       "firebase.json",
@@ -11,7 +11,7 @@
     "redirects": [
       {
         "source": "/",
-        "destination": "/admin/",
+        "destination": "/driver/",
         "type": 302
       }
     ]

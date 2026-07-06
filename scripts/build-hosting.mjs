@@ -5,17 +5,13 @@ import process from 'node:process';
 
 const rootDir = process.cwd();
 const publicDir = path.join(rootDir, 'public');
-const adminOutDir = path.join(rootDir, 'apps', 'admin-web', 'out');
 const driverOutDir = path.join(rootDir, 'apps', 'driver-pwa', 'out');
 
-run('npm run build --workspace @fleetcare/admin-web');
 run('npm run build --workspace @fleetcare/driver-pwa');
 
 await rm(publicDir, { recursive: true, force: true });
-await mkdir(path.join(publicDir, 'admin'), { recursive: true });
 await mkdir(path.join(publicDir, 'driver'), { recursive: true });
 
-await copyDir(adminOutDir, path.join(publicDir, 'admin'));
 await copyDir(driverOutDir, path.join(publicDir, 'driver'));
 
 await writeFile(
@@ -24,12 +20,12 @@ await writeFile(
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="refresh" content="0; url=/admin/" />
+    <meta http-equiv="refresh" content="0; url=/driver/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>FleetCare</title>
   </head>
   <body>
-    <a href="/admin/">Go to FleetCare Admin</a>
+    <a href="/driver/">Go to FleetCare Driver</a>
   </body>
 </html>
 `,
