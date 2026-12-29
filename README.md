@@ -2,6 +2,10 @@
 
 Internal fleet operations management system for vehicle, driver, dispatch, GPS tracking, expenses, and maintenance management.
 
+## Trace a dispatch
+
+Compare the [dispatch console](apps/admin-web) and [driver PWA](apps/driver-pwa) against the [API specification](docs/API_SPEC.md). When reassigning a trip, check what each driver sees after refresh and compare the status with the dispatcher's view.
+
 ## Product Scope
 
 This is not a public booking app, marketplace, ecommerce platform, online payment system, tax system, or ERP.
@@ -62,8 +66,8 @@ Create `.env` files in each app directory:
 
 **apps/api/.env**:
 ```env
-DATABASE_URL="postgresql://user:password@localhost:5432/fleetcare?schema=public"
-JWT_SECRET=your-secret-key
+DATABASE_URL=<local-development-database-url>
+JWT_SECRET=<generate-a-unique-local-secret>
 JWT_EXPIRES_IN=7d
 PORT=3001
 ```
@@ -187,10 +191,7 @@ The seed script creates:
 - 2 expenses
 - 2 maintenance records
 
-Default credentials:
-- Owner: owner@fleetcare.demo / password123
-- Operations Manager: ops@fleetcare.demo / password123
-- Driver: driver@fleetcare.demo / password123
+Use an isolated development database. Review the local seed script before use. Never reuse sample accounts in a deployed environment.
 
 ## Important Notes
 
